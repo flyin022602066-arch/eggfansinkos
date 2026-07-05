@@ -1,0 +1,36 @@
+#!/bin/zsh
+set -euo pipefail
+
+PROJECT_DIR="$(cd "$(dirname "$0")/../../.." && pwd)"
+cd "$PROJECT_DIR"
+
+PORT="${INKOS_PORT:-4567}"
+export PATH="/opt/homebrew/bin:/usr/local/bin:/opt/homebrew/opt/node@22/bin:$PATH"
+
+notify() {
+  /usr/bin/osascript -e "display dialog \"$1\" buttons {\"好\"} default button \"好\"" >/dev/null 2>&1 || true
+}
+
+if ! command -v inkos >/dev/null 2>&1; then
+  notify "未检测到 inkos 命令。请先安装 Node.js 22，然后运行：npm install -g @actalk/inkos"
+  exit 1
+fi
+
+if [ ! -f ".env" ]; then
+  if [ -f "env.example" ]; then
+    cp "env.example" ".env"
+  else
+    touch ".env"
+  fi
+  chmod 600 ".env" 2>/dev/null || true
+fi
+
+if lsof -nP -iTCP:"$PORT" -sTCP:LISTEN >/dev/null 2>&1; then
+  open "http://localhost:$PORT" >/dev/null 2>&1 || true
+  exit 0
+fi
+
+mkdir -p ".inkos/logs"
+nohup inkos studio --port "$PORT" > ".inkos/logs/studio.log" 2>&1 &
+sleep 2
+open "http://localhost:$PORT" >/dev/null 2>&1 || true

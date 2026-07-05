@@ -1,0 +1,18 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.DS_Store
+.inkos/
+*.log
+*.pid
+
+# Local writing outputs and generated runtime data.
+books/
+shorts/
+covers/
+worlds/
+writing-hub/books/
+radar/scan-*.json
+/*.txt
+brief-*.md

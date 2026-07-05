@@ -1,0 +1,45 @@
+{
+  "name": "writing-hub",
+  "version": "0.1.0",
+  "language": "zh",
+  "llm": {
+    "provider": "openai",
+    "configSource": "studio",
+    "baseUrl": "https://api.eggfans.com/v1",
+    "model": "gpt-5.1-codex",
+    "apiFormat": "chat",
+    "stream": true,
+    "services": [
+      {
+        "service": "custom",
+        "name": "eggfans",
+        "baseUrl": "https://api.eggfans.com/v1",
+        "temperature": 0.7,
+        "apiFormat": "chat",
+        "stream": true
+      },
+      {
+        "service": "deepseek",
+        "temperature": 0.7,
+        "apiFormat": "chat",
+        "stream": true
+      }
+    ],
+    "cover": {
+      "service": "custom:eggfans",
+      "model": "gpt-image-2"
+    },
+    "defaultModel": "gpt-5.1-codex",
+    "service": "custom:eggfans",
+    "temperature": 0.7
+  },
+  "notify": [],
+  "inputGovernanceMode": "v2",
+  "daemon": {
+    "schedule": {
+      "radarCron": "0 */6 * * *",
+      "writeCron": "*/15 * * * *"
+    },
+    "maxConcurrentBooks": 3
+  }
+}
